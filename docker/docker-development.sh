@@ -16,9 +16,20 @@ function stage_source() {
     cp ../BUILD spatialquery-service/
 }
 
+# Set the version environment variable for the docker build
+# Version number is from the VERSION file
+# Also remove newlines and leading/trailing slashes if present in that VERSION file
+function export_version() {
+    export SPATIALQUERY_SERVICE_VERSION=$(tr -d "\n\r" < ../VERSION | xargs)
+    echo "SPATIALQUERY_SERVICE_VERSION: $SPATIALQUERY_SERVICE_VERSION"
+}
+
 if [[ "$1" != "check" && "$1" != "config" && "$1" != "build" && "$1" != "start" && "$1" != "stop" && "$1" != "down" ]]; then
     echo "Unknown command '$1', specify one of the following: check|config|build|start|stop|down"
 else
+    # Always export and show the version
+    export_version
+    
     if [ "$1" = "check" ]; then
         if [ ! -e ../app/instance/app.cfg ]; then
             echo "Missing file (relative to docker/): ../app/instance/app.cfg"
