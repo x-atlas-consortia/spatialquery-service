@@ -38,9 +38,9 @@ services:
       # Read-only mount of the PSC file system. Same path inside the container,
       - "/hive/hubmap-test:/hive/hubmap-test:ro"
     networks:
-      - gateway_hubmap
+      - hubmap
 
 networks:
-  # This is the network created by gateway to enable communication between multiple docker-compose projects
-  gateway_hubmap:
+  # This is the docker network to enable communication between multiple docker-compose projects
+  hubmap:
     external: true
