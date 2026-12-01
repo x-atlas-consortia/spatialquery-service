@@ -34,9 +34,9 @@ services:
       
       # TBD - PENDING final deployment setup - Zhou 12/1/2026
       # Mount conf.d on host machine to the nginx conf.d on container
-      # - "./spatialquery-service/nginx/conf.d:/etc/nginx/conf.d"
+      - "./spatialquery-service/nginx/conf.d:/etc/nginx/conf.d"
       # Read-only mount of the PSC file system. Same path inside the container,
-      # - "/hive/hubmap-test:/hive/hubmap-test:ro"
+      - "/hive/hubmap-test:/hive/hubmap-test:ro"
     networks:
       - gateway_hubmap
 
